@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ivory font-sans text-ink antialiased;
+  background-image: radial-gradient(circle at top, rgba(216, 195, 165, 0.22), transparent 34%);
+  line-height: 1.6;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+#root {
+  @apply min-h-screen;
+}
+
+::selection {
+  @apply bg-ink text-ivory;
+}
+
+.container-shell {
+  @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
+}
+
+.eyebrow {
+  @apply text-[0.68rem] font-semibold uppercase tracking-[0.32em] text-stone;
+}
+
+.section-space {
+  @apply py-20 sm:py-24 lg:py-28;
+}
+
+.card-surface {
+  @apply rounded-[2rem] border border-black/[0.06] bg-white/80 shadow-soft backdrop-blur-sm;
+}
+
+.btn-primary {
+  @apply rounded-full bg-ink px-6 py-4 text-center text-sm font-semibold tracking-[0.02em] text-ivory transition duration-300 hover:-translate-y-0.5 hover:bg-black active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2;
+}
+
+.btn-secondary {
+  @apply rounded-full border border-black/10 bg-white px-6 py-4 text-center text-sm font-semibold tracking-[0.02em] text-ink transition duration-300 hover:-translate-y-0.5 hover:bg-ink hover:text-ivory active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2;
+}
+
+.btn-light {
+  @apply rounded-full bg-ivory px-6 py-4 text-center text-sm font-semibold tracking-[0.02em] text-ink transition duration-300 hover:-translate-y-0.5 hover:bg-white active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-ivory focus:ring-offset-2 focus:ring-offset-ink;
+}
+
+.btn-outline-light {
+  @apply rounded-full border border-white/20 px-6 py-4 text-center text-sm font-semibold tracking-[0.02em] text-ivory transition duration-300 hover:bg-white hover:text-ink active:translate-y-0 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-ink;
+}
+
+img {
+  image-rendering: auto;
+}
+
+.grid-grain {
+  background-size: 24px 24px;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 28s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track-reverse {
+  animation-name: marquee-right;
+}
+
+.marquee-content {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.marquee-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 1.25rem;
+  color: #1c1712;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.marquee-item::after {
+  content: '\2022';
+  margin-left: 1.25rem;
+  color: #7c6850;
+}
+
+@keyframes marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (max-width: 640px) {
+  .marquee-item {
+    padding-inline: 0.9rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+  }
+
+  .marquee-item::after {
+    margin-left: 0.9rem;
+  }
+
+  .marquee-track {
+    animation-duration: 24s;
+  }
+}
